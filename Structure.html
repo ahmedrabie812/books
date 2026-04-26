@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Folder Structure Notes - Book Library</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Poppins", "Tahoma", sans-serif;
+        background: #f5f5f4;
+        color: #292524;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #d6d3d1;
+        border-radius: 10px;
+        padding: 24px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-top: 0;
+        color: #1c1917;
+      }
+
+      h2 {
+        margin-top: 26px;
+        padding-top: 14px;
+        border-top: 1px solid #e7e5e4;
+      }
+
+      .tree {
+        background: #fffbf5;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+        padding: 14px;
+        overflow-x: auto;
+      }
+
+      code {
+        background: #f5f5f4;
+        border: 1px solid #e7e5e4;
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+
+      .file-note {
+        margin-bottom: 12px;
+        padding: 12px;
+        background: #fafaf9;
+        border: 1px solid #e7e5e4;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Book Library System - React Folder Structure Explanation</h1>
+      <p>
+        This page explains your project structure in a beginner-friendly way. The explanation starts from
+        <code>package.json</code>, then continues to each main folder and file.
+      </p>
+      <p>
+        Naming rule used in this project: <code>.jsx</code> for the UI layer (components and pages that return JSX),
+        and <code>.js</code> for the logic layer (helpers, data, and pure functions).
+      </p>
+
+      <h2>1) Root Structure (Top Level)</h2>
+      <pre class="tree">books/
+|-- dist/
+|-- node_modules/
+|-- public/
+|-- src/
+|   |-- app/
+|   |   `-- App.jsx
+|   |-- components/
+|   |   |-- books/
+|   |   |   |-- BookCard.jsx
+|   |   |   `-- BookList.jsx
+|   |   |-- forms/
+|   |   |   `-- AddBookForm.jsx
+|   |   `-- layout/
+|   |       `-- Sidebar.jsx
+|   |   `-- testing/
+|   |       `-- TestingPage.jsx
+|   |-- data/
+|   |   `-- books.js
+|   |-- index.jsx
+|   |-- styles/
+|   |   `-- global.css
+|   `-- utils/
+|       `-- bookHelpers.js
+|-- .gitignore
+|-- package-lock.json
+|-- package.json
+|-- README.md
+`-- Structure.html</pre>
+
+      <h2>2) Start Here: package.json</h2>
+      <div class="file-note">
+        <h3><code>package.json</code></h3>
+        <p>
+          This is the most important setup file in any React project. It tells Node.js:
+        </p>
+        <ul>
+          <li><strong>Project info:</strong> name, version, and whether the project is private.</li>
+          <li><strong>Dependencies:</strong> libraries your app needs (for example <code>react</code> and <code>react-dom</code>).</li>
+          <li><strong>Scripts:</strong> commands like <code>npm start</code>, <code>npm run build</code>, and <code>npm test</code>.</li>
+          <li><strong>ESLint config:</strong> code quality rules from Create React App.</li>
+          <li><strong>Browser targets:</strong> which browsers should be supported in dev and production.</li>
+        </ul>
+        <p><strong>Beginner tip:</strong> If you want to run the project, always check scripts in this file first.</p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>package-lock.json</code></h3>
+        <p>
+          This file locks exact dependency versions. It helps all team members install the same package versions so the app behaves consistently.
+        </p>
+      </div>
+
+      <h2>3) Public Folder</h2>
+      <div class="file-note">
+        <h3><code>public/</code></h3>
+        <p>
+          This folder stores static files. In this project, the default starter icons were removed to keep the project clean for learning.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>index.html</code> (root file)</h3>
+        <p>
+          This is the single HTML page template used by React + Vite. It contains a <code>&lt;div id="root"&gt;&lt;/div&gt;</code> element, and loads <code>src/index.jsx</code>.
+        </p>
+      </div>
+
+      <h2>4) Src Folder (Main React Code)</h2>
+      <div class="file-note">
+        <h3><code>src/</code></h3>
+        <p>
+          This is where your application logic lives. Most learning and coding happens here.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/index.jsx</code></h3>
+        <p>
+          Entry point of your React app. It imports <code>App</code> and renders it into <code>root</code> in <code>public/index.html</code>.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/app/App.jsx</code></h3>
+        <p>
+          Main parent component of your Book Library System. It currently:
+        </p>
+        <ul>
+          <li>stores books with <code>useState</code></li>
+          <li>stores selected category with <code>useState</code></li>
+          <li>filters books by selected category</li>
+          <li>handles add and delete logic</li>
+          <li>passes data/functions to child components using props</li>
+          <li>switches between Library page and Testing Page</li>
+        </ul>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/styles/global.css</code></h3>
+        <p>
+          Global stylesheet for layout and UI design. It controls sidebar layout, fixed bottom Testing button, form style, cards, hook examples, and responsive behavior.
+        </p>
+      </div>
+
+      <h2>5) Components Folder (Reusable UI Pieces)</h2>
+      <div class="file-note">
+        <h3><code>src/components/</code></h3>
+        <p>
+          This folder contains small reusable UI components to keep <code>App.jsx</code> clean and modular.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/components/layout/Sidebar.jsx</code></h3>
+        <p>
+          Shows all categories and lets the user choose one. Clicking a category updates selected state in <code>App.jsx</code> through props. It also contains the <strong>Testing Page</strong> button fixed at the bottom of the sidebar on desktop.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/components/forms/AddBookForm.jsx</code></h3>
+        <p>
+          Contains the form to add a new book. Uses <code>useState</code> for controlled inputs and validation. The submit button stays disabled until all fields are filled.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/components/books/BookList.jsx</code></h3>
+        <p>
+          Receives filtered books and groups them by category before rendering. Also shows a message when no books match the selected category.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/components/books/BookCard.jsx</code></h3>
+        <p>
+          Displays one book card (title, author, category) and contains the Delete button to remove a book.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/components/testing/TestingPage.jsx</code></h3>
+        <p>
+          A beginner learning page for hooks. It has collapsible examples for <code>useState</code> (counter) and <code>useEffect</code> (input-driven greeting).
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/data/books.js</code></h3>
+        <p>
+          Stores default hardcoded book data and base categories. Separating data from UI makes learning easier and code cleaner.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>src/utils/bookHelpers.js</code></h3>
+        <p>
+          Stores helper functions such as building categories, filtering books, and grouping books. This keeps component files focused on rendering.
+        </p>
+      </div>
+
+      <h2>6) Other Important Root Items</h2>
+      <div class="file-note">
+        <h3><code>node_modules/</code></h3>
+        <p>
+          Installed packages from npm. This folder is auto-generated and usually not edited manually.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>dist/</code></h3>
+        <p>
+          Production output generated by <code>npm run build</code>. This folder is used for deployment.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>.gitignore</code></h3>
+        <p>
+          Lists files/folders Git should ignore (for example build artifacts and dependencies).
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>README.md</code></h3>
+        <p>
+          Project documentation file. You can update it with setup steps, feature list, and learning notes.
+        </p>
+      </div>
+
+      <div class="file-note">
+        <h3><code>Structure.html</code></h3>
+        <p>
+          Your custom learning note file. It explains the current project structure and what every important file does.
+        </p>
+      </div>
+
+      <h2>7) Simple Learning Flow</h2>
+      <ol>
+        <li>Read <code>package.json</code> to understand dependencies and scripts.</li>
+        <li>Open <code>src/index.jsx</code> to understand where React starts.</li>
+        <li>Study <code>src/app/App.jsx</code> to learn state and app-level logic.</li>
+        <li>Move to <code>src/components</code> to learn how data flows through props.</li>
+        <li>Open <code>src/components/testing/TestingPage.jsx</code> to learn beginner hook examples.</li>
+        <li>Check <code>src/styles/global.css</code> to connect JSX structure with visual layout.</li>
+      </ol>
+    </main>
+  </body>
+</html>
